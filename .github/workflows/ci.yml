@@ -1,11 +1,26 @@
 name: CI
 
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-  CI:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Hello CI/CD"
-      - run: node --version
-      - run: ls
+      - name: Code laao
+        uses: actions/checkout@v4
+
+      - name: Node setup
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dependencies install
+        run: npm ci
+
+      - name: Test chalao
+        run: npm test
